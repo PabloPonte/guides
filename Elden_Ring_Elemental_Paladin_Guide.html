@@ -1,0 +1,829 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#11130f">
+  <title>Elden Ring — Elemental Paladin Guide</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #0c0e0c;
+      --panel: #151913;
+      --panel-2: #1b2019;
+      --line: #353c2f;
+      --text: #f0efe8;
+      --muted: #b8b8aa;
+      --gold: #d8bd72;
+      --gold-2: #f2df9d;
+      --fire: #e97732;
+      --holy: #e4cc74;
+      --lightning: #76bfff;
+      --blackflame: #b8a9cf;
+      --green: #75b87c;
+      --danger: #e18478;
+      --radius: 14px;
+      --shadow: 0 12px 34px rgba(0,0,0,.32);
+    }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      min-width: 320px;
+      background:
+        radial-gradient(circle at 50% -15%, rgba(216,189,114,.14), transparent 32rem),
+        linear-gradient(180deg, #10130e 0, var(--bg) 34rem);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.58;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--gold-2); }
+    code, .game-name {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      color: var(--gold-2);
+      overflow-wrap: anywhere;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 0;
+    }
+    .skip-link:focus {
+      left: 1rem;
+      top: 1rem;
+      z-index: 100;
+      background: var(--gold);
+      color: #111;
+      padding: .7rem 1rem;
+      border-radius: 8px;
+    }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      padding: max(2rem, env(safe-area-inset-top)) 1rem 2rem;
+      border-bottom: 1px solid rgba(216,189,114,.2);
+    }
+    .hero::before {
+      content: "";
+      position: absolute;
+      width: 18rem;
+      height: 18rem;
+      top: -8rem;
+      right: -7rem;
+      border: 1px solid rgba(216,189,114,.18);
+      border-radius: 50%;
+      box-shadow: 0 0 0 2rem rgba(216,189,114,.025), 0 0 0 5rem rgba(216,189,114,.018);
+    }
+    .hero-inner, main, .toolbar-inner, footer { max-width: 980px; margin: 0 auto; }
+    .eyebrow {
+      margin: 0 0 .55rem;
+      color: var(--gold);
+      font-size: .78rem;
+      font-weight: 800;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+    }
+    h1 {
+      max-width: 16ch;
+      margin: 0;
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: clamp(2.15rem, 9vw, 4.8rem);
+      line-height: .98;
+      color: #f4ebcd;
+      text-wrap: balance;
+    }
+    .lead {
+      max-width: 48rem;
+      margin: 1.1rem 0 0;
+      color: var(--muted);
+      font-size: 1.03rem;
+    }
+    .element-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+      margin-top: 1.25rem;
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .35rem;
+      min-height: 34px;
+      padding: .35rem .7rem;
+      border: 1px solid currentColor;
+      border-radius: 999px;
+      font-size: .82rem;
+      font-weight: 750;
+      background: rgba(255,255,255,.025);
+    }
+    .fire { color: var(--fire); }
+    .holy { color: var(--holy); }
+    .lightning { color: var(--lightning); }
+    .blackflame { color: var(--blackflame); }
+
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(12,14,12,.92);
+      backdrop-filter: blur(14px);
+    }
+    .toolbar-inner {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: .55rem;
+      padding: .65rem 1rem;
+    }
+    .search {
+      width: 100%;
+      min-height: 44px;
+      padding: .65rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: #11150f;
+      color: var(--text);
+      font-size: 16px;
+      outline: none;
+    }
+    .search:focus { border-color: var(--gold); box-shadow: 0 0 0 3px rgba(216,189,114,.12); }
+    .toolbar-buttons { display: flex; gap: .45rem; }
+    button {
+      min-width: 44px;
+      min-height: 44px;
+      padding: .5rem .7rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: var(--panel-2);
+      color: var(--text);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover, button:focus-visible { border-color: var(--gold); color: var(--gold-2); }
+    .button-label { display: none; }
+
+    main { padding: 1rem 1rem 5rem; }
+    .quick-nav {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0,1fr));
+      gap: .55rem;
+      margin: .45rem 0 1rem;
+    }
+    .quick-nav a {
+      display: flex;
+      align-items: center;
+      min-height: 48px;
+      padding: .7rem .8rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.025);
+      color: var(--text);
+      text-decoration: none;
+      font-size: .9rem;
+      font-weight: 700;
+    }
+    .quick-nav a:hover { border-color: var(--gold); color: var(--gold-2); }
+
+    .callout {
+      margin: 1rem 0;
+      padding: .9rem 1rem;
+      border-left: 4px solid var(--gold);
+      border-radius: 0 10px 10px 0;
+      background: rgba(216,189,114,.08);
+    }
+    .callout strong { color: var(--gold-2); }
+    .callout.warning { border-color: var(--danger); background: rgba(225,132,120,.08); }
+
+    details {
+      margin: .75rem 0;
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      background: linear-gradient(145deg, var(--panel), #11140f);
+      box-shadow: var(--shadow);
+      scroll-margin-top: 78px;
+    }
+    details[open] { border-color: #4c563f; }
+    summary {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: .7rem;
+      min-height: 62px;
+      padding: .9rem 1rem;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    summary::-webkit-details-marker { display: none; }
+    summary::after {
+      content: "+";
+      color: var(--gold);
+      font-size: 1.45rem;
+      font-weight: 400;
+    }
+    details[open] > summary::after { content: "−"; }
+    .section-num {
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 34px;
+      border: 1px solid rgba(216,189,114,.45);
+      border-radius: 50%;
+      color: var(--gold-2);
+      font-size: .8rem;
+    }
+    .detail-body {
+      padding: 0 1rem 1.15rem;
+      border-top: 1px solid rgba(255,255,255,.045);
+    }
+    .detail-body > :first-child { margin-top: 1rem; }
+    h2, h3, h4 { color: #f0e5c4; line-height: 1.2; text-wrap: balance; }
+    h2 { font-size: 1.35rem; }
+    h3 { margin-top: 1.4rem; font-size: 1.08rem; }
+    h4 { margin-bottom: .4rem; font-size: 1rem; }
+    p { margin: .75rem 0; }
+    ul, ol { padding-left: 1.25rem; }
+    li + li { margin-top: .38rem; }
+
+    .table-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin: .9rem 0;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      -webkit-overflow-scrolling: touch;
+    }
+    table { width: 100%; min-width: 640px; border-collapse: collapse; background: #10130f; }
+    th, td { padding: .65rem .7rem; border-bottom: 1px solid #2a3026; text-align: left; vertical-align: top; }
+    th { position: sticky; top: 0; background: #20251c; color: var(--gold-2); font-size: .78rem; letter-spacing: .03em; }
+    tr:last-child td { border-bottom: 0; }
+    td:first-child, th:first-child { position: sticky; left: 0; background: #171b15; z-index: 1; }
+    th:first-child { background: #20251c; z-index: 2; }
+    .num { text-align: center; font-variant-numeric: tabular-nums; }
+
+    .cards { display: grid; gap: .7rem; margin: .9rem 0; }
+    .card {
+      padding: .85rem .9rem;
+      border: 1px solid var(--line);
+      border-radius: 11px;
+      background: rgba(255,255,255,.022);
+    }
+    .card > :first-child { margin-top: 0; }
+    .card > :last-child { margin-bottom: 0; }
+    .card-title { color: var(--gold-2); font-weight: 850; }
+    .meta { color: var(--muted); font-size: .9rem; }
+
+    .checklist { padding: 0; list-style: none; }
+    .checklist li { margin: .45rem 0; }
+    .checklist label {
+      display: grid;
+      grid-template-columns: 25px 1fr;
+      gap: .55rem;
+      align-items: start;
+      padding: .55rem .6rem;
+      border: 1px solid transparent;
+      border-radius: 8px;
+    }
+    .checklist label:hover { border-color: var(--line); background: rgba(255,255,255,.025); }
+    input[type="checkbox"] { width: 20px; height: 20px; margin-top: .12rem; accent-color: var(--gold); }
+    input[type="checkbox"]:checked + span { color: #8f9588; text-decoration: line-through; }
+
+    .stage {
+      margin: 1rem 0 1.4rem;
+      padding-left: .85rem;
+      border-left: 2px solid #586249;
+    }
+    .stage h3 { margin-bottom: .25rem; }
+    .statline { color: var(--gold-2); font-size: .92rem; font-weight: 750; }
+
+    .affinity-grid { display: grid; grid-template-columns: 1fr; gap: .65rem; }
+    .affinity {
+      padding: .75rem;
+      border: 1px solid var(--line);
+      border-radius: 10px;
+      background: rgba(255,255,255,.02);
+    }
+    .affinity b { display: block; margin-bottom: .2rem; }
+
+    .hidden-by-search { display: none !important; }
+    .no-results { display: none; padding: 1rem; color: var(--muted); text-align: center; }
+    .progress-note { color: var(--muted); font-size: .82rem; }
+
+    footer {
+      padding: 1.5rem 1rem max(2.5rem, env(safe-area-inset-bottom));
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      font-size: .85rem;
+    }
+
+    @media (min-width: 650px) {
+      .hero { padding-top: 3.5rem; padding-bottom: 3rem; }
+      .toolbar-inner { grid-template-columns: minmax(240px, 1fr) auto; }
+      .button-label { display: inline; }
+      .quick-nav { grid-template-columns: repeat(4, minmax(0,1fr)); }
+      .cards { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      .affinity-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+      summary { padding: 1rem 1.2rem; }
+      .detail-body { padding: 0 1.2rem 1.35rem; }
+    }
+
+    @media print {
+      :root { color-scheme: light; --text:#111; --muted:#444; --panel:#fff; --panel-2:#fff; --line:#bbb; --gold:#6d5317; --gold-2:#513b0a; }
+      body { background:#fff; color:#111; font-size: 11pt; }
+      .toolbar, .quick-nav, .skip-link { display:none !important; }
+      .hero { border-bottom:1px solid #999; }
+      details { display:block; box-shadow:none; break-inside:avoid; }
+      details > summary { display:block; }
+      details > summary::after { display:none; }
+      details > .detail-body { display:block !important; }
+      .checklist input { display:none; }
+      a { color:#111; text-decoration:none; }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#content">Saltar al contenido</a>
+
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Elden Ring · PvE · Base Game · Level 150</p>
+      <h1>Elemental Paladin Guide</h1>
+      <p class="lead">Guía móvil para un <span class="game-name">Confessor</span> resistente, con espada, escudo e <span class="game-name">Incantations</span>. Progresión natural, sin adelantar zonas ni depender de matar NPCs.</p>
+      <div class="element-row" aria-label="Elementos del personaje">
+        <span class="badge fire">🔥 Fire</span>
+        <span class="badge holy">✦ Holy</span>
+        <span class="badge lightning">ϟ Lightning</span>
+        <span class="badge blackflame">◐ Black Flame</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="toolbar" role="region" aria-label="Herramientas de lectura">
+    <div class="toolbar-inner">
+      <input id="search" class="search" type="search" placeholder="Buscar: Blasphemous, flask, nivel 80…" autocomplete="off" aria-label="Buscar en la guía">
+      <div class="toolbar-buttons">
+        <button id="expandAll" type="button" title="Expandir todo" aria-label="Expandir todas las secciones">＋ <span class="button-label">Abrir</span></button>
+        <button id="collapseAll" type="button" title="Contraer todo" aria-label="Contraer todas las secciones">− <span class="button-label">Cerrar</span></button>
+      </div>
+    </div>
+  </div>
+
+  <main id="content">
+    <nav class="quick-nav" aria-label="Navegación rápida">
+      <a href="#creation">Crear personaje</a>
+      <a href="#stats">Atributos</a>
+      <a href="#progression">Progresión</a>
+      <a href="#equipment">Equipamiento</a>
+      <a href="#spells">Spells & Ashes</a>
+      <a href="#talismans">Talismans</a>
+      <a href="#flasks">Flasks & Runes</a>
+      <a href="#combat">Combate</a>
+    </nav>
+
+    <div class="callout">
+      <strong>Idea central:</strong> Faith es tu atributo ofensivo. <span class="game-name">Strength</span> y <span class="game-name">Dexterity</span> suben solo para cumplir requisitos. Usá <span class="game-name">Flame Art</span> como afinidad general, <span class="game-name">Sacred</span> como alternativa y <span class="game-name">Black Flame</span> contra enemigos con mucha vida.
+    </div>
+
+    <details id="creation" class="guide-section" open>
+      <summary><span class="section-num">01</span><span>Creación y configuración inicial</span></summary>
+      <div class="detail-body">
+        <div class="cards">
+          <div class="card"><span class="card-title">Starting Class</span><p><span class="game-name">Confessor</span></p></div>
+          <div class="card"><span class="card-title">Keepsake</span><p><span class="game-name">Golden Seed</span></p></div>
+          <div class="card"><span class="card-title">Right Hand</span><p>Arma principal: inicialmente <span class="game-name">Broadsword</span>.</p></div>
+          <div class="card"><span class="card-title">Left Hand</span><p><span class="game-name">Blue Crest Heater Shield</span> y <span class="game-name">Finger Seal</span> en el segundo espacio.</p></div>
+        </div>
+
+        <h3>Primeros pasos</h3>
+        <ol>
+          <li>Conservá <span class="game-name">Broadsword</span>, <span class="game-name">Blue Crest Heater Shield</span> y <span class="game-name">Finger Seal</span>.</li>
+          <li>Comprá <span class="game-name">Catch Flame</span> y <span class="game-name">Flame Sling</span> a <span class="game-name">Brother Corhyn</span>.</li>
+          <li>Comprá <span class="game-name">No Skill</span> a <span class="game-name">Knight Bernahl</span>, en <span class="game-name">Warmaster's Shack</span>, y aplicalo al escudo.</li>
+          <li>Con <span class="game-name">No Skill</span> en el escudo, L2 activa la habilidad del arma sin necesidad de guardarlo.</li>
+          <li>Mantené siempre <span class="game-name">Medium Load</span>: menos del 70% de carga.</li>
+        </ol>
+
+        <div class="callout warning"><strong>No subas Intelligence ni Arcane.</strong> Permanecen en 9 durante toda esta guía.</div>
+      </div>
+    </details>
+
+    <details id="stats" class="guide-section" open>
+      <summary><span class="section-num">02</span><span>Distribución de atributos</span></summary>
+      <div class="detail-body">
+        <p>Los valores son los totales deseados al llegar a cada nivel, no los puntos que debés agregar durante ese tramo.</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Level</th><th class="num">VIG</th><th class="num">MND</th><th class="num">END</th><th class="num">STR</th><th class="num">DEX</th><th class="num">FAI</th></tr></thead>
+            <tbody>
+              <tr><td>10 · Start</td><td class="num">10</td><td class="num">13</td><td class="num">10</td><td class="num">12</td><td class="num">12</td><td class="num">14</td></tr>
+              <tr><td>25</td><td class="num">22</td><td class="num">13</td><td class="num">12</td><td class="num">12</td><td class="num">12</td><td class="num">15</td></tr>
+              <tr><td>40</td><td class="num">27</td><td class="num">14</td><td class="num">14</td><td class="num">16</td><td class="num">13</td><td class="num">17</td></tr>
+              <tr><td>60</td><td class="num">35</td><td class="num">17</td><td class="num">17</td><td class="num">16</td><td class="num">13</td><td class="num">23</td></tr>
+              <tr><td>80</td><td class="num">40</td><td class="num">20</td><td class="num">20</td><td class="num">16</td><td class="num">13</td><td class="num">32</td></tr>
+              <tr><td>100</td><td class="num">45</td><td class="num">22</td><td class="num">22</td><td class="num">22</td><td class="num">15</td><td class="num">35</td></tr>
+              <tr><td>125</td><td class="num">55</td><td class="num">24</td><td class="num">25</td><td class="num">22</td><td class="num">15</td><td class="num">45</td></tr>
+              <tr><td>150</td><td class="num">60</td><td class="num">25</td><td class="num">29</td><td class="num">22</td><td class="num">15</td><td class="num">60</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Orden para asignar puntos</h3>
+        <ol>
+          <li>Alcanzá el Vigor indicado para tu rango.</li>
+          <li>Subí Strength y Dexterity solo cuando una arma que realmente usarás lo requiera.</li>
+          <li>Subí Endurance si vas a perder <span class="game-name">Medium Load</span>.</li>
+          <li>Llevá Faith al siguiente requisito de <span class="game-name">Incantation</span>.</li>
+          <li>Agregá Mind cuando el FP empiece a limitarte de forma habitual.</li>
+        </ol>
+
+        <div class="affinity-grid">
+          <div class="affinity"><b>15 Faith</b><span class="game-name">Flame, Grant Me Strength</span></div>
+          <div class="affinity"><b>17 Faith</b><span class="game-name">Lightning Spear</span></div>
+          <div class="affinity"><b>20 Faith</b><span class="game-name">Black Flame</span></div>
+          <div class="affinity"><b>24 Faith</b><span class="game-name">Blessing's Boon</span></div>
+          <div class="affinity"><b>25 Faith</b><span class="game-name">Golden Vow</span></div>
+          <div class="affinity"><b>27 Faith</b><span class="game-name">Godslayer's Seal</span></div>
+          <div class="affinity"><b>30–32 Faith</b>Opciones avanzadas</div>
+          <div class="affinity"><b>60 Faith</b>Objetivo final</div>
+        </div>
+
+        <p class="meta">Si no vas a usar <span class="game-name">Blasphemous Blade</span>, podés detener STR/DEX en los requisitos de tu arma y trasladar los puntos sobrantes a Faith, Mind o Endurance.</p>
+      </div>
+    </details>
+
+    <details id="progression" class="guide-section">
+      <summary><span class="section-num">03</span><span>Progresión por nivel y región</span></summary>
+      <div class="detail-body">
+        <div class="stage">
+          <h3>Level 10–25 · Limgrave</h3>
+          <div class="statline">VIG 22 · MND 13 · END 12 · STR 12 · DEX 12 · FAI 15</div>
+          <p>Priorizá sobrevivir. Usá <span class="game-name">Broadsword</span>, escudo y <span class="game-name">Guard Counters</span>. Reservá FP para amenazas reales.</p>
+          <ul>
+            <li><span class="game-name">Catch Flame</span>: fuego rápido a corta distancia.</li>
+            <li><span class="game-name">Flame Sling</span>: atraer enemigos y combatir a distancia.</li>
+            <li><span class="game-name">Sacred Blade</span>: al noroeste de <span class="game-name">Third Church of Marika</span>.</li>
+            <li><span class="game-name">Golden Vow — Ash of War</span>: caballero montado cerca de <span class="game-name">Deathtouched Catacombs</span>.</li>
+          </ul>
+          <p>Aplicá inicialmente <span class="game-name">Sacred Blade</span> con afinidad <span class="game-name">Standard</span>. El proyectil y la imbuición siguen funcionando, sin depender todavía de un Faith bajo.</p>
+        </div>
+
+        <div class="stage">
+          <h3>Level 25–40 · Weeping Peninsula / Stormveil Castle</h3>
+          <div class="statline">VIG 27 · MND 14 · END 14 · STR 16 · DEX 13 · FAI 17</div>
+          <ul>
+            <li><span class="game-name">Claymore</span>: cofre en <span class="game-name">Castle Morne</span>; más alcance y postura.</li>
+            <li><span class="game-name">Morning Star</span>: carruaje en <span class="game-name">Weeping Peninsula</span>; Strike + Bleed.</li>
+            <li><span class="game-name">Godskin Prayerbook</span> y <span class="game-name">Godslayer's Seal</span>: barrera de <span class="game-name">Stonesword Key</span> en <span class="game-name">Stormveil Castle</span>.</li>
+            <li><span class="game-name">Curved Sword Talisman</span>: mejora tus <span class="game-name">Guard Counters</span>.</li>
+          </ul>
+          <p><span class="game-name">Winged Scythe</span> es opcional. Requiere 16 STR, 16 DEX y 24 FAI, por lo que implica desviar la progresión temprana.</p>
+        </div>
+
+        <div class="stage">
+          <h3>Level 40–60 · Liurnia of the Lakes</h3>
+          <div class="statline">VIG 35 · MND 17 · END 17 · STR 16 · DEX 13 · FAI 23</div>
+          <ul>
+            <li><span class="game-name">Lightning Spear</span>: entrega <span class="game-name">Dragon Cult Prayerbook</span>.</li>
+            <li><span class="game-name">Black Flame</span>: desbloqueada con <span class="game-name">Godskin Prayerbook</span>.</li>
+            <li><span class="game-name">Flame, Cleanse Me</span>: campamento de <span class="game-name">Fire Monks</span> al sur de <span class="game-name">Church of Vows</span>.</li>
+            <li><span class="game-name">Bestial Vitality</span>: entrega tres <span class="game-name">Deathroot</span> a <span class="game-name">Gurranq</span>.</li>
+            <li><span class="game-name">Two Fingers Heirloom</span>: <span class="game-name">Purified Ruins</span>; +5 Faith temporal.</li>
+          </ul>
+          <p>Usá <span class="game-name">Finger Seal</span> hasta 27 Faith. Después, pasá a <span class="game-name">Godslayer's Seal</span> y mejoralo.</p>
+        </div>
+
+        <div class="stage">
+          <h3>Level 60–80 · Caelid / Siofra / Nokron</h3>
+          <div class="statline">VIG 40 · MND 20 · END 20 · STR 16 · DEX 13 · FAI 32</div>
+          <ul>
+            <li><span class="game-name">Red-Hot Whetblade</span>: <span class="game-name">Redmane Castle</span>; desbloquea <span class="game-name">Fire</span> y <span class="game-name">Flame Art</span>.</li>
+            <li><span class="game-name">Flaming Strike</span>: cementerio al sur de <span class="game-name">Redmane Castle</span>.</li>
+            <li><span class="game-name">Flame, Grant Me Strength</span>: detrás de <span class="game-name">Fort Gael</span>.</li>
+          </ul>
+          <div class="callout"><strong>Configuración central:</strong> arma que te resulte cómoda + <span class="game-name">Flaming Strike</span> + afinidad <span class="game-name">Flame Art</span>.</div>
+        </div>
+
+        <div class="stage">
+          <h3>Level 80–100 · Altus Plateau / Mt. Gelmir</h3>
+          <div class="statline">VIG 45 · MND 22 · END 22 · STR 22 · DEX 15 · FAI 35</div>
+          <ul>
+            <li><span class="game-name">Golden Vow</span>: <span class="game-name">Corpse-Stench Shack</span>.</li>
+            <li><span class="game-name">Blessing's Boon</span>: vendido por <span class="game-name">Miriel, Pastor of Vows</span>.</li>
+            <li><span class="game-name">Blasphemous Blade</span>: intercambia <span class="game-name">Remembrance of the Blasphemous</span> tras vencer a <span class="game-name">Rykard</span>.</li>
+          </ul>
+          <p><span class="game-name">Blasphemous Blade</span> es la evolución más fácil del build: daño Fire, onda a distancia y recuperación de HP. Si facilita demasiado el juego, conservá tu <span class="game-name">Flame Art Claymore</span>.</p>
+        </div>
+
+        <div class="stage">
+          <h3>Level 100–125 · Leyndell / Mountaintops</h3>
+          <div class="statline">VIG 55 · MND 24 · END 25 · STR 22 · DEX 15 · FAI 45</div>
+          <ul>
+            <li><span class="game-name">Prayerful Strike</span>: escarabajo invisible en el foso al este de <span class="game-name">Outer Wall Phantom Tree</span>.</li>
+            <li>Prepará una Hammer con <span class="game-name">Prayerful Strike</span> para daño Strike y curación.</li>
+            <li>Comprá fortificaciones elementales y cambialas según el jefe.</li>
+          </ul>
+        </div>
+
+        <div class="stage">
+          <h3>Level 125–150 · Crumbling Farum Azula / Endgame</h3>
+          <div class="statline">VIG 60 · MND 25 · END 29 · STR 22 · DEX 15 · FAI 60</div>
+          <ul>
+            <li><span class="game-name">Black Flame Tornado</span>: obtenida tras <span class="game-name">Godskin Duo</span>.</li>
+            <li><span class="game-name">Black Flame's Protection</span>: gran defensa física, pero reduce curación y reemplaza a <span class="game-name">Flame, Grant Me Strength</span>.</li>
+            <li>Evitá depender de Holy contra los jefes finales; preferí Fire, Black Flame o físico.</li>
+          </ul>
+        </div>
+      </div>
+    </details>
+
+    <details id="spells" class="guide-section">
+      <summary><span class="section-num">04</span><span>Incantations y Ashes of War prioritarias</span></summary>
+      <div class="detail-body">
+        <h3>Kit principal</h3>
+        <div class="cards">
+          <div class="card"><span class="card-title">Lightning Spear</span><p>Proyectil rápido y confiable; bueno contra objetivos a distancia, voladores o húmedos.</p></div>
+          <div class="card"><span class="card-title">Black Flame</span><p>Proyectil Fire con pérdida adicional basada en la vida máxima; excelente contra jefes grandes.</p></div>
+          <div class="card"><span class="card-title">Flame, Cleanse Me</span><p>Cura Poison y Scarlet Rot. Equipalo al entrar en pantanos o zonas contaminadas.</p></div>
+          <div class="card"><span class="card-title">Golden Vow</span><p>Buff de ataque y defensa. Versión principal a partir de Mt. Gelmir.</p></div>
+          <div class="card"><span class="card-title">Flame, Grant Me Strength</span><p>Mejora daño físico y Fire. Ideal con Flame Art y Blasphemous Blade.</p></div>
+          <div class="card"><span class="card-title">Bestial Vitality / Blessing's Boon</span><p>Regeneración para ahorrar flasks. Elegí una; no se acumulan entre sí.</p></div>
+        </div>
+
+        <h3>Ashes of War</h3>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Ash of War</th><th>Uso</th><th>Etapa</th></tr></thead>
+            <tbody>
+              <tr><td><span class="game-name">No Skill</span></td><td>Permite usar la habilidad del arma llevando escudo.</td><td>Limgrave</td></tr>
+              <tr><td><span class="game-name">Sacred Blade</span></td><td>Proyectil Holy, imbue el arma y elimina esqueletos correctamente.</td><td>Limgrave</td></tr>
+              <tr><td><span class="game-name">Square Off</span></td><td>Daño de postura excepcional en Straight Swords.</td><td>Inicio</td></tr>
+              <tr><td><span class="game-name">Lion's Claw</span></td><td>Golpe fuerte con hyper armor; excelente en Claymore.</td><td>Weeping/Caelid</td></tr>
+              <tr><td><span class="game-name">Flaming Strike</span></td><td>Ataque en área + Fire coating; prioridad del build.</td><td>Caelid</td></tr>
+              <tr><td><span class="game-name">Prayerful Strike</span></td><td>Golpe de hammer/axe que cura al impactar.</td><td>Capital Outskirts</td></tr>
+              <tr><td><span class="game-name">Black Flame Tornado</span></td><td>Enorme daño contra objetivos grandes; animación larga.</td><td>Farum Azula</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Reglas de buffs</h3>
+        <ul>
+          <li><span class="game-name">Golden Vow</span> + <span class="game-name">Flame, Grant Me Strength</span>: sí se acumulan.</li>
+          <li><span class="game-name">Golden Vow</span> + <span class="game-name">Black Flame's Protection</span>: sí se acumulan.</li>
+          <li><span class="game-name">Flame, Grant Me Strength</span> + <span class="game-name">Black Flame's Protection</span>: no; ambos son Body Buffs.</li>
+          <li><span class="game-name">Bestial Vitality</span> + <span class="game-name">Blessing's Boon</span>: no se acumulan.</li>
+          <li>Armas <span class="game-name">Sacred</span>, <span class="game-name">Flame Art</span> y armas especiales normalmente no aceptan grasas ni buffs de arma.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="equipment" class="guide-section">
+      <summary><span class="section-num">05</span><span>Cómo elegir armas, escudos y armaduras</span></summary>
+      <div class="detail-body">
+        <h3>Armas: orden de decisión</h3>
+        <ol>
+          <li><strong>Moveset:</strong> ¿podés golpear sin quedar expuesto?</li>
+          <li><strong>Requirements:</strong> ¿obliga a desperdiciar demasiados niveles?</li>
+          <li><strong>Infusion:</strong> ¿acepta <span class="game-name">Sacred</span> o <span class="game-name">Flame Art</span>?</li>
+          <li><strong>Stance damage:</strong> Greatswords y Hammers facilitan críticos.</li>
+          <li><strong>Range y speed:</strong> un número alto de Attack Power no compensa fallar.</li>
+          <li><strong>Damage type:</strong> mantené acceso a Standard/Slash, Strike y elementos.</li>
+          <li><strong>Weight:</strong> nunca sacrifiques Medium Load.</li>
+          <li><strong>Upgrade materials:</strong> no mantengas tres armas normales al máximo a la vez.</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Función</th><th>Opciones recomendadas</th><th>Por qué</th></tr></thead>
+            <tbody>
+              <tr><td>Fast sword</td><td><span class="game-name">Broadsword</span>, <span class="game-name">Lordsworn's Straight Sword</span></td><td>Seguras, rápidas y eficientes con escudo.</td></tr>
+              <tr><td>Greatsword</td><td><span class="game-name">Claymore</span>, <span class="game-name">Banished Knight's Greatsword</span></td><td>Alcance y postura.</td></tr>
+              <tr><td>Strike</td><td><span class="game-name">Morning Star</span>, <span class="game-name">Mace</span></td><td>Mineros, cristales y enemigos pétreos.</td></tr>
+              <tr><td>Holy</td><td><span class="game-name">Sacred Blade</span> weapon, <span class="game-name">Winged Scythe</span>, <span class="game-name">Coded Sword</span></td><td>Uso situacional y no como única fuente de daño.</td></tr>
+              <tr><td>Fire</td><td><span class="game-name">Flame Art</span> weapon, <span class="game-name">Blasphemous Blade</span></td><td>Fuente principal del tramo medio y final.</td></tr>
+              <tr><td>Healing skill</td><td>Hammer con <span class="game-name">Prayerful Strike</span></td><td>Strike + recuperación de HP.</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Escudo</h3>
+        <p>Buscá 100 de <span class="game-name">Physical Guarded Damage Negation</span>, alto <span class="game-name">Guard Boost</span>, peso razonable y posibilidad de usar <span class="game-name">No Skill</span>.</p>
+        <ul>
+          <li><span class="game-name">Blue Crest Heater Shield</span>: suficiente al comienzo.</li>
+          <li><span class="game-name">Brass Shield</span>: evolución excelente con 16 Strength.</li>
+          <li>No inviertas 30–34 Strength únicamente para equipar un Greatshield: cambiaría el enfoque del build.</li>
+        </ul>
+
+        <h3>Armadura</h3>
+        <p>Primero <span class="game-name">Medium Load</span>; después 51 o más Poise, negación física y resistencia apropiada para la zona.</p>
+        <ul>
+          <li><span class="game-name">Confessor Set</span>: suficiente al comienzo.</li>
+          <li><span class="game-name">Knight Set</span>: 51 Poise y compra directa en <span class="game-name">Roundtable Hold</span>.</li>
+          <li><span class="game-name">Banished Knight Set</span>: pesado y resistente, pero requiere farming.</li>
+          <li><span class="game-name">Leyndell Knight Set</span> y <span class="game-name">Tree Sentinel Set</span>: opciones temáticas posteriores.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="talismans" class="guide-section">
+      <summary><span class="section-num">06</span><span>Talismans y accesorios</span></summary>
+      <div class="detail-body">
+        <h3>Temprano</h3>
+        <ul>
+          <li><span class="game-name">Green Turtle Talisman</span>: regeneración de stamina.</li>
+          <li><span class="game-name">Curved Sword Talisman</span>: Guard Counters.</li>
+          <li><span class="game-name">Arsenal Charm</span>: carga máxima.</li>
+          <li><span class="game-name">Two Fingers Heirloom</span>: +5 Faith para cumplir requisitos.</li>
+        </ul>
+
+        <h3>Mitad del juego</h3>
+        <ul>
+          <li><span class="game-name">Greatshield Talisman</span>: menor consumo de stamina al bloquear.</li>
+          <li><span class="game-name">Dragoncrest Shield Talisman +1</span>: negación física.</li>
+          <li><span class="game-name">Carian Filigreed Crest</span>: reduce el coste de Skills; excelente con <span class="game-name">Taker's Flames</span>.</li>
+          <li><span class="game-name">Faithful's Canvas Talisman</span>: mejora Incantations ofensivas, no buffs ni curaciones.</li>
+        </ul>
+
+        <h3>Final recomendado</h3>
+        <ol>
+          <li><span class="game-name">Dragoncrest Greatshield Talisman</span></li>
+          <li><span class="game-name">Greatshield Talisman</span> o <span class="game-name">Green Turtle Talisman</span></li>
+          <li><span class="game-name">Shard of Alexander</span></li>
+          <li>Un espacio situacional</li>
+        </ol>
+        <p>Opciones para el cuarto espacio: <span class="game-name">Carian Filigreed Crest</span>, <span class="game-name">Taker's Cameo</span>, <span class="game-name">Flock's Canvas Talisman</span>, un talismán Drake o <span class="game-name">Ritual Shield Talisman</span>.</p>
+        <div class="callout warning"><strong>Fire Scorpion Charm:</strong> aumenta Fire, pero también el daño que recibís. No es la opción por defecto para un jugador que prioriza supervivencia.</div>
+      </div>
+    </details>
+
+    <details id="flasks" class="guide-section">
+      <summary><span class="section-num">07</span><span>Flasks, Wondrous Physick y runas</span></summary>
+      <div class="detail-body">
+        <h3>Flasks</h3>
+        <p>No se fabrican; se recargan al descansar. En un <span class="game-name">Site of Grace</span>:</p>
+        <ul>
+          <li><span class="game-name">Add charge to flask</span>: consume Golden Seeds.</li>
+          <li><span class="game-name">Increase amount replenished by flasks</span>: consume Sacred Tears.</li>
+          <li><span class="game-name">Allocate flask charges</span>: reparte Crimson y Cerulean.</li>
+        </ul>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>Etapa</th><th class="num">Crimson</th><th class="num">Cerulean</th></tr></thead>
+            <tbody>
+              <tr><td>Inicio</td><td class="num">4</td><td class="num">1</td></tr>
+              <tr><td>Stormveil / Liurnia</td><td class="num">5–7</td><td class="num">2</td></tr>
+              <tr><td>Caelid / Altus</td><td class="num">7–9</td><td class="num">3</td></tr>
+              <tr><td>Final</td><td class="num">9–10</td><td class="num">4–5</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h3>Flask of Wondrous Physick</h3>
+        <ul>
+          <li><strong>Early:</strong> <span class="game-name">Faith-knot Crystal Tear</span> + <span class="game-name">Opaline Bubbletear</span>.</li>
+          <li><strong>Fire damage:</strong> <span class="game-name">Flame-Shrouding Cracked Tear</span> + opción defensiva.</li>
+          <li><strong>Late defensive:</strong> <span class="game-name">Flame-Shrouding Cracked Tear</span> + <span class="game-name">Opaline Hardtear</span>.</li>
+        </ul>
+
+        <h3>Cómo usar las runas</h3>
+        <ol>
+          <li>Vigor hasta el objetivo del rango.</li>
+          <li>Mejorar arma principal.</li>
+          <li>Mejorar Sacred Seal.</li>
+          <li>Comprar Incantations importantes.</li>
+          <li>Mejorar una Spirit Ash.</li>
+          <li>Comprar Stonesword Keys, materiales y equipo útil.</li>
+        </ol>
+        <ul>
+          <li>Los objetos <span class="game-name">Golden Rune</span>, <span class="game-name">Hero's Rune</span> y <span class="game-name">Lord's Rune</span> no se pierden al morir: abrilos solamente en un lugar seguro.</li>
+          <li>No vendas armas únicas ni consumas un <span class="game-name">Remembrance</span> antes de revisar sus recompensas.</li>
+          <li>Las <span class="game-name">Rune Arcs</span> activan una Great Rune equipada hasta morir; no sirven para comprar niveles.</li>
+          <li>Explorar suele dar suficientes runas: no es necesario farmear salvo que hayas omitido mucho contenido.</li>
+        </ul>
+      </div>
+    </details>
+
+    <details id="combat" class="guide-section">
+      <summary><span class="section-num">08</span><span>Cómo jugar según el enemigo</span></summary>
+      <div class="detail-body">
+        <div class="cards">
+          <div class="card"><span class="card-title">Exploración general</span><p>Flame Art weapon o Blasphemous Blade, escudo con No Skill, Lightning Spear, Black Flame, Flame Cleanse Me y una regeneración. No gastes buffs contra cada soldado.</p></div>
+          <div class="card"><span class="card-title">Jefe físico agresivo</span><p>Escudo, Dragoncrest, Spirit Ash resistente y protección física. Guard Counter solo después del último golpe de la cadena. Esquivá agarres.</p></div>
+          <div class="card"><span class="card-title">Jefe lento y grande</span><p>Golden Vow, Flame Grant Me Strength, Black Flame y Taker's Flames. Atacá mientras la invocación mantiene su atención.</p></div>
+          <div class="card"><span class="card-title">Enemigo rápido</span><p>Catch Flame, ataques cortos, Flaming Strike y proyectiles durante la recuperación de su ataque. No lances siempre desde máxima distancia.</p></div>
+          <div class="card"><span class="card-title">Escudos</span><p>Square Off, jump attack, Guard Counter, Catch Flame y estocadas de Claymore. Buscá romper postura.</p></div>
+          <div class="card"><span class="card-title">Mineros y cristales</span><p>Morning Star, Mace o Hammer; ataques fuertes y Prayerful Strike.</p></div>
+          <div class="card"><span class="card-title">Undead</span><p>Sacred Blade y Holy. El efecto evita que muchos esqueletos se levanten nuevamente.</p></div>
+          <div class="card"><span class="card-title">Fire resistant</span><p>Sacred/physical weapon, Lightning Spear y Physick defensivo.</p></div>
+          <div class="card"><span class="card-title">Holy resistant</span><p>Flame Art, Blasphemous Blade, Black Flame o daño físico. Muy importante en el endgame.</p></div>
+          <div class="card"><span class="card-title">Status areas</span><p>Flame, Cleanse Me, boluses apropiados y armor con resistencia. No cures Poison con un Crimson Flask.</p></div>
+        </div>
+
+        <h3>Preparación para un jefe difícil</h3>
+        <ol>
+          <li>Equipá defensa y elemento apropiados.</li>
+          <li><span class="game-name">Golden Vow</span>.</li>
+          <li><span class="game-name">Flame, Grant Me Strength</span> si usarás físico/Fire.</li>
+          <li><span class="game-name">Flask of Wondrous Physick</span>.</li>
+          <li>Entrá e invocá tu Spirit Ash cuando sea seguro.</li>
+          <li>No ataques de inmediato: observá la primera combinación.</li>
+        </ol>
+      </div>
+    </details>
+
+    <details id="checklist" class="guide-section">
+      <summary><span class="section-num">09</span><span>Checklist de progreso</span></summary>
+      <div class="detail-body">
+        <p class="progress-note">Las casillas se guardan solamente en este navegador.</p>
+        <ul class="checklist">
+          <li><label><input type="checkbox" data-key="no-skill"><span>Comprar <span class="game-name">No Skill</span> a Knight Bernahl.</span></label></li>
+          <li><label><input type="checkbox" data-key="sacred-blade"><span>Conseguir <span class="game-name">Sacred Blade</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="green-turtle"><span>Conseguir <span class="game-name">Green Turtle Talisman</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="claymore"><span>Recoger <span class="game-name">Claymore</span> en Castle Morne.</span></label></li>
+          <li><label><input type="checkbox" data-key="morning-star"><span>Recoger <span class="game-name">Morning Star</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="godskin-book"><span>Conseguir <span class="game-name">Godskin Prayerbook</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="godslayer-seal"><span>Conseguir y mejorar <span class="game-name">Godslayer's Seal</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="lightning-spear"><span>Aprender <span class="game-name">Lightning Spear</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="cleanse"><span>Recoger <span class="game-name">Flame, Cleanse Me</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="red-hot"><span>Conseguir <span class="game-name">Red-Hot Whetblade</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="flaming-strike"><span>Conseguir <span class="game-name">Flaming Strike</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="fgms"><span>Recoger <span class="game-name">Flame, Grant Me Strength</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="golden-vow"><span>Aprender <span class="game-name">Golden Vow</span> Incantation.</span></label></li>
+          <li><label><input type="checkbox" data-key="blasphemous"><span>Obtener <span class="game-name">Blasphemous Blade</span> si decidís usarla.</span></label></li>
+          <li><label><input type="checkbox" data-key="prayerful"><span>Conseguir <span class="game-name">Prayerful Strike</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="alexander"><span>Completar la quest de Alexander y obtener <span class="game-name">Shard of Alexander</span>.</span></label></li>
+          <li><label><input type="checkbox" data-key="final-stats"><span>Alcanzar 60 Vigor y 60 Faith.</span></label></li>
+        </ul>
+        <button id="resetProgress" type="button">Restablecer checklist</button>
+      </div>
+    </details>
+
+    <div id="noResults" class="no-results">No hay secciones que coincidan con la búsqueda.</div>
+  </main>
+
+  <footer>
+    <p><strong>Scope:</strong> Elden Ring base game, PvE, level 150, Spirit Ashes permitidas. Los nombres de clases, objetos, lugares y habilidades están en inglés para coincidir con la interfaz del juego.</p>
+    <p>Guía creada para una progresión natural. No requiere sequence breaks, matar NPCs amistosos ni obtener equipo de regiones avanzadas antes de tiempo.</p>
+  </footer>
+
+  <script>
+    (() => {
+      const details = [...document.querySelectorAll('.guide-section')];
+      const search = document.getElementById('search');
+      const noResults = document.getElementById('noResults');
+
+      document.getElementById('expandAll').addEventListener('click', () => {
+        details.filter(d => !d.classList.contains('hidden-by-search')).forEach(d => d.open = true);
+      });
+      document.getElementById('collapseAll').addEventListener('click', () => {
+        details.forEach(d => d.open = false);
+      });
+
+      search.addEventListener('input', () => {
+        const query = search.value.trim().toLocaleLowerCase('es');
+        let visible = 0;
+        details.forEach(d => {
+          const match = !query || d.textContent.toLocaleLowerCase('es').includes(query);
+          d.classList.toggle('hidden-by-search', !match);
+          if (match) {
+            visible++;
+            if (query) d.open = true;
+          }
+        });
+        noResults.style.display = visible ? 'none' : 'block';
+      });
+
+      const storageKey = 'elden-ring-elemental-paladin-progress-v1';
+      const checks = [...document.querySelectorAll('.checklist input[type="checkbox"]')];
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(storageKey) || '{}'); } catch (_) {}
+      checks.forEach(box => {
+        box.checked = Boolean(saved[box.dataset.key]);
+        box.addEventListener('change', () => {
+          saved[box.dataset.key] = box.checked;
+          try { localStorage.setItem(storageKey, JSON.stringify(saved)); } catch (_) {}
+        });
+      });
+      document.getElementById('resetProgress').addEventListener('click', () => {
+        if (!confirm('¿Restablecer todas las casillas de progreso?')) return;
+        saved = {};
+        checks.forEach(box => box.checked = false);
+        try { localStorage.removeItem(storageKey); } catch (_) {}
+      });
+
+      if (location.hash) {
+        const target = document.querySelector(location.hash);
+        if (target?.tagName === 'DETAILS') target.open = true;
+      }
+    })();
+  </script>
+</body>
+</html>
