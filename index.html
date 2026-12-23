@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <title>Elden Ring · Guías</title>
+  <style>
+    :root{--bg:#111613;--surface:#1d2420;--card:#242c27;--line:#38443b;--ink:#ece9de;--muted:#b9c4b6;--gold:#dfbd78;--sage:#a9c9a1}
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,sans-serif}
+    main{max-width:900px;margin:auto;padding:20px 14px 60px}
+    header{padding:34px 10px 28px;border-bottom:1px solid var(--line)}
+    .eyebrow{color:var(--gold);letter-spacing:.15em;font-size:.73rem;font-weight:700}
+    h1{font:clamp(2.35rem,8vw,4rem)/1.05 Georgia,serif;letter-spacing:-.04em;margin:10px 0 12px}
+    header p{max-width:650px;color:var(--muted);margin:0}
+    h2{font:1.55rem Georgia,serif;color:var(--gold);margin:28px 0 12px}
+    .intro{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:15px;margin:20px 0}
+    .guides{display:grid;gap:12px}
+    .guide{display:block;color:inherit;text-decoration:none;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:18px 17px;transition:transform .15s,border-color .15s,background .15s}
+    .guide:hover,.guide:focus-visible{border-color:var(--gold);background:#2a332d;transform:translateY(-2px);outline:none}
+    .guide-title{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
+    h3{margin:0;color:var(--ink);font:1.32rem Georgia,serif}
+    .arrow{color:var(--gold);font-size:1.4rem;line-height:1}
+    .guide p{margin:8px 0 12px;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:6px}
+    .tag{font-size:.73rem;background:#344238;color:#d1dfcb;border-radius:5px;padding:3px 7px}
+    footer{border-top:1px solid var(--line);color:var(--muted);font-size:.82rem;margin-top:30px;padding:15px 10px}
+    @media(min-width:700px){main{padding:32px 24px 80px}.guides{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="eyebrow">ELDEN RING · GUÍAS DE PARTIDA</div>
+      <h1>Tu guía de las<br>Between Lands</h1>
+      <p>Un punto de entrada para consultar tu build y preparar cada combate durante una primera partida ordenada.</p>
+    </header>
+
+    <section class="intro">
+      <p>Estas guías están pensadas para consultarse desde el teléfono. Los nombres de armas, hechizos, habilidades, regiones y jefes aparecen en inglés para coincidir con el idioma del juego.</p>
+    </section>
+
+    <h2>Selecciona una guía</h2>
+    <section class="guides" aria-label="Guías disponibles">
+      <a class="guide" href="Elden_Ring_Elemental_Paladin_Guide.html">
+        <div class="guide-title"><h3>Elemental Paladin</h3><span class="arrow" aria-hidden="true">→</span></div>
+        <p>Creación del personaje, distribución de atributos, armas, armaduras, encantamientos, cenizas, viales, talismanes y forma de jugar por rangos de nivel.</p>
+        <div class="tags"><span class="tag">Build</span><span class="tag">Faith</span><span class="tag">Elemental damage</span><span class="tag">Progression</span></div>
+      </a>
+
+      <a class="guide" href="Elden_Ring_Boss_Atlas.html">
+        <div class="guide-title"><h3>Boss Atlas</h3><span class="arrow" aria-hidden="true">→</span></div>
+        <p>Catálogo de bosses del juego base y Shadow of the Erdtree, con ubicación, tipo, nivel sugerido, condiciones especiales, resistencias y checklist.</p>
+        <div class="tags"><span class="tag">213 encounters</span><span class="tag">Base Game</span><span class="tag">DLC</span><span class="tag">Checklist</span></div>
+      </a>
+    </section>
+
+    <footer>Recomendación: comienza por Elemental Paladin y utiliza Boss Atlas como referencia cuando llegues a cada región.</footer>
+  </main>
+</body>
+</html>
