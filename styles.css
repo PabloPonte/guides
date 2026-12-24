@@ -985,3 +985,9 @@ body:where(.page-paladin) {
 @media print {
   .site-nav { display: none; }
 }
+
+/* Boss portraits are requested only when their encounter is opened. */
+.page-atlas .boss-visuals { margin: 0 0 1rem; }
+.page-atlas .boss-visuals figure { margin: 0 0 .5rem; }
+.page-atlas .boss-visuals img { display: block; width: min(100%, 30rem); height: auto; border-radius: .5rem; }
+.page-atlas .boss-visuals figcaption { margin-top: .35rem; color: var(--muted); font-size: .85rem; }
